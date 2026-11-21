@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+# Classeurs réels (noms des candidates) : jamais versionnés
+*.xlsx
+*.jpeg
+!public/brand/*.jpg
+*.tsbuildinfo

@@ -18,7 +18,7 @@ import { son } from '../lib/son';
 import type { ResultatCandidate } from '../lib/types';
 import { Ambiance, ambiance, Faisceaux } from './Ambiance';
 import { EcranCandidate } from './EcranCandidate';
-import { EcranFinale, EcranPalmares } from './EcranFinale';
+import { EcranPalmares } from './EcranFinale';
 import { Generique } from './Generique';
 import { construireSequence, resumerEtape, type Etape } from './sequence';
 
@@ -117,7 +117,7 @@ export default function Projection() {
     setGenerique('joue');
   }, []);
   const suspenseRef = useRef(false);
-  /** Suspense : sur la candidate suivante (prévisualisation floue) ou pendant le duel. */
+  /** Suspense : sur la candidate suivante (prévisualisation floue). */
   const debutSuspense = useCallback(() => {
     setAide(false);
     suspenseRef.current = true;
@@ -127,7 +127,7 @@ export default function Projection() {
     if (!suspenseRef.current) return;
     suspenseRef.current = false;
     setSuspense(false);
-    // Relâcher S révèle la candidate (ou couronne la gagnante après le duel).
+    // Relâcher S révèle la candidate.
     setIndex((i) => Math.min(i + 1, etapes.length - 1));
   }, [etapes.length]);
 
@@ -246,25 +246,12 @@ export default function Projection() {
         sobre={sobre}
       />
     );
-  } else if (cible.type === 'duel' || cible.type === 'couronnement') {
-    const passages = cible.type === 'duel' ? cible.passages : (etapes.find((e) => e.type === 'duel') as Extract<Etape, { type: 'duel' }>).passages;
-    const finale = etapes.find((e) => e.type === 'couronnement') as Extract<Etape, { type: 'couronnement' }>;
-    contenu = (
-      <EcranFinale
-        key="finale"
-        phase={cible.type}
-        finalistes={[parPassage.get(passages[0])!, parPassage.get(passages[1])!]}
-        gagnante={finale.gagnante}
-        suspense={suspense && cible.type === 'duel'}
-        sobre={sobre}
-      />
-    );
   } else if (cible.type === 'palmares') {
     const podium = instantane.candidates.filter((r) => r.rang !== null && r.rang <= 3).sort((a, b) => a.rang! - b.rang!);
     contenu = <EcranPalmares key="palmares" podium={podium} sobre={sobre} />;
   }
 
-  const faisceaux = sobre ? 0 : cible.type === 'duel' ? 0.25 : cible.type === 'titre' ? (generique === 'veille' ? 0.15 : 1) : 0.55;
+  const faisceaux = sobre ? 0 : cible.type === 'titre' ? (generique === 'veille' ? 0.15 : 1) : 0.55;
 
   return (
     <div

@@ -72,7 +72,7 @@ Il signale aussi les notes hors barème, les valeurs illisibles et les jurés in
 1. Branchez le vidéoprojecteur en **écran étendu**. Ouvrez l'appli et chargez le classeur.
 2. Cliquez sur **Régie**. La fenêtre régie s'ouvre ; gardez-la sur l'ordinateur.
 3. Glissez la fenêtre principale sur le vidéoprojecteur, puis cliquez sur **Projection** et choisissez l'ordre :
-   - **du dernier au premier** : compte à rebours, la 3e, puis le duel des deux finalistes, puis le couronnement ;
+   - **du dernier au premier** : une par une, la 1re couronnée en dernier, puis le podium ;
    - **du premier au dernier** ;
    - **ordre personnalisé**.
 4. **F** passe en plein écran (16:9 ; la scène s'adapte du 1080p au 4K).
@@ -82,7 +82,7 @@ Il signale aussi les notes hors barème, les valeurs illisibles et les jurés in
 | Entrée | générique d'ouverture (~8 s) |
 | Espace, →, PageDown | révélation suivante |
 | ←, PageUp | revenir en arrière |
-| S (maintenue) | suspense ; relâcher révèle la candidate (pendant le duel, le suspense s'accélère) |
+| S (maintenue) | suspense ; relâcher révèle la candidate |
 | R | recommencer (et reprendre les dernières notes) |
 | F | plein écran |
 | Échap | quitter (deux fois si le plein écran est actif) |

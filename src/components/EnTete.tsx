@@ -10,7 +10,7 @@ import { Marque } from './Marque';
 export const ouvrirRegie = () => window.open(`${location.pathname}#/regie`, 'mpb3-regie', 'popup,width=1240,height=780');
 
 const ORDRES: { cle: OrdreRevelation; libelle: string; detail: string }[] = [
-  { cle: 'dernier', libelle: 'Du dernier au premier', detail: 'Compte à rebours, duel final, couronnement' },
+  { cle: 'dernier', libelle: 'Du dernier au premier', detail: 'Une par une, la 1re en dernier, puis le podium' },
   { cle: 'premier', libelle: 'Du premier au dernier', detail: 'La gagnante d’abord' },
   { cle: 'perso', libelle: 'Ordre personnalisé', detail: 'L’ordre glissé à la main dans la liste' },
 ];

@@ -56,7 +56,7 @@ Il signale aussi les notes hors barème, les valeurs illisibles et les jurés in
 
 ## Utilisation
 
-- **Au démarrage**, l'appli affiche des données fictives (badge **Démo**).
+- **Au démarrage**, l'appli n'affiche aucune donnée : seule la zone de glisser-déposer du classeur est visible. Le podium, le classement et la projection apparaissent une fois le fichier lu.
 - **Charger le classeur** : glissez-déposez le `.xlsx` n'importe où dans la fenêtre, ou cliquez sur la zone de dépôt.
   Pour une version à jour pendant la soirée, utilisez **Recharger** : les candidates qui montent reçoivent un éclat doré.
 - **Suivre le fichier** (Chrome ou Edge) : l'appli relit le fichier toutes les 5 s s'il a changé.
@@ -75,7 +75,10 @@ Il signale aussi les notes hors barème, les valeurs illisibles et les jurés in
    - **du dernier au premier** : une par une, la 1re couronnée en dernier, puis le podium ;
    - **du premier au dernier** ;
    - **ordre personnalisé**.
-4. **F** passe en plein écran (16:9 ; la scène s'adapte du 1080p au 4K).
+4. La projection passe **automatiquement en plein écran** et y reste, comme sur un site d'examen.
+   Si on en sort, l'écran affiche « Plein écran requis » et la touche ou le clic suivant y ramène.
+   La scène 16:9 s'adapte du 1080p au 4K.
+   Pour un plein écran sans aucun clic, lancez Chrome en mode kiosque : `google-chrome --kiosk http://localhost:5173`.
 
 | Touche | Action |
 |---|---|
@@ -84,7 +87,7 @@ Il signale aussi les notes hors barème, les valeurs illisibles et les jurés in
 | ←, PageUp | revenir en arrière |
 | S (maintenue) | suspense ; relâcher révèle la candidate |
 | R | recommencer (et reprendre les dernières notes) |
-| F | plein écran |
+| F | revenir en plein écran |
 | Échap | quitter (deux fois si le plein écran est actif) |
 
 Une **télécommande de présentation** envoie PageDown et PageUp : elle fonctionne quelle que soit la fenêtre qui a le focus, publique ou régie.
@@ -95,7 +98,7 @@ Pendant la projection, l'écran public garde les données du lancement. Si le cl
 la régie le signale : **R** relance la projection avec les nouvelles notes.
 Le score exact s'affiche toujours dès la première image de chaque révélation.
 
-**Répétition** : l'enchaînement complet sur les données fictives, pour s'entraîner. Le badge « Répétition » est visible à l'écran.
+**Répétition** : l'enchaînement complet sur des données fictives (jamais affichées ailleurs), pour s'entraîner. Le badge « Répétition » est visible à l'écran.
 Le son est **coupé par défaut** ; on l'active avec le bouton haut-parleur (volume réglable).
 
 ## Structure

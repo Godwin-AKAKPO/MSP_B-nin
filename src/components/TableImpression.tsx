@@ -13,7 +13,7 @@ export function TableImpression() {
           <div style={{ fontFamily: 'var(--font-serif)', fontSize: '20pt', fontWeight: 700, color: '#8c0223' }}>Miss Politique Bénin 3</div>
         </div>
         <div style={{ fontSize: '8pt', color: '#6f6265', textAlign: 'right' }}>
-          {jeu.source === 'demo' ? 'DÉMO — données fictives' : jeu.libelle}
+          {jeu.libelle}
           <br />
           Imprimé le {new Date().toLocaleString('fr-FR')}
         </div>

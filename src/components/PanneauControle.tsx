@@ -31,8 +31,8 @@ export function PanneauControle() {
       {ouvert && (
         <div className="border-t border-filet px-5 pb-4 pt-3 text-[0.8rem]">
           <p className="mb-3 text-encre-douce">
-            {jeu.source === 'demo'
-              ? 'Données fictives : aucune valeur Excel à comparer.'
+            {jeu.source !== 'fichier'
+              ? 'Aucun classeur chargé : rien à comparer.'
               : avecCache
                 ? 'Moyennes, totaux et rangs du fichier comparés au recalcul de l’appli.'
                 : 'Le fichier ne contient pas de valeurs calculées en cache (formules non recalculées) : seul le recalcul de l’appli fait foi.'}

@@ -87,8 +87,8 @@ export interface Classement {
 }
 
 export interface JeuDeDonnees {
-  source: 'demo' | 'fichier';
-  /** Nom du fichier déposé (ou « Données fictives »). */
+  source: 'vide' | 'demo' | 'fichier';
+  /** Nom du fichier déposé (vide tant qu'aucun classeur n'est chargé). */
   libelle: string;
   /** Horodatage de lecture (ms). */
   luLe: number;

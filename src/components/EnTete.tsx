@@ -19,7 +19,7 @@ export function EnTete({ onCharger }: { onCharger: () => void }) {
   const { jeu, reglages, changerReglages, ouvrirProjection, suivi, suivreFichier, arreterSuivi, suiviPossible } = useApp();
   const [menu, setMenu] = useState(false);
   const boutonMenu = useRef<HTMLButtonElement>(null);
-  const demo = jeu.source === 'demo';
+  const vide = jeu.source !== 'fichier';
 
   const lancer = (ordre: OrdreRevelation, repetition: boolean) => {
     setMenu(false);
@@ -40,11 +40,11 @@ export function EnTete({ onCharger }: { onCharger: () => void }) {
           </div>
         </div>
 
-        {/* Source des données : « Démo » très visible tant qu'aucun classeur n'est déposé. */}
+        {/* Source des données : nom du classeur lu, ou « Aucun classeur chargé ». */}
         <div className="flex min-w-0 items-center gap-2">
-          {demo ? (
-            <span className="inline-flex items-center gap-2 rounded-full bg-bordeaux px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-or-doux">
-              <span className="h-1.5 w-1.5 rounded-full bg-or" /> Démo · données fictives
+          {vide ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-filet bg-papier px-3 py-1 text-[0.75rem] text-encre-douce">
+              <FileSpreadsheet size={14} className="shrink-0" /> Aucun classeur chargé
             </span>
           ) : (
             <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-filet bg-papier px-3 py-1 text-[0.75rem]">
@@ -62,7 +62,7 @@ export function EnTete({ onCharger }: { onCharger: () => void }) {
 
         <nav className="ml-auto flex flex-wrap items-center gap-2" aria-label="Actions">
           <button className="bouton" onClick={onCharger} title="Déposer ou recharger le classeur (.xlsx)">
-            {demo ? <FileSpreadsheet size={15} /> : <RefreshCw size={15} />} {demo ? 'Charger le classeur' : 'Recharger'}
+            {vide ? <FileSpreadsheet size={15} /> : <RefreshCw size={15} />} {vide ? 'Charger le classeur' : 'Recharger'}
           </button>
           {suiviPossible &&
             (suivi.actif ? (
@@ -76,7 +76,15 @@ export function EnTete({ onCharger }: { onCharger: () => void }) {
             ))}
 
           <div className="relative">
-            <button ref={boutonMenu} className="bouton-plein" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu">
+            <button
+              ref={boutonMenu}
+              className="bouton-plein disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => setMenu((m) => !m)}
+              aria-expanded={menu}
+              aria-haspopup="menu"
+              disabled={vide}
+              title={vide ? 'Chargez d’abord le classeur' : undefined}
+            >
               <MonitorPlay size={15} /> Projection
             </button>
             <AnimatePresence>
@@ -118,7 +126,7 @@ export function EnTete({ onCharger }: { onCharger: () => void }) {
           <button className="bouton" onClick={() => lancer('dernier', true)} title="Mode répétition : enchaînement complet avec les données fictives">
             <Clapperboard size={15} /> Répétition
           </button>
-          <button className="bouton-icone" onClick={() => window.print()} title="Imprimer le classement" aria-label="Imprimer le classement">
+          <button className="bouton-icone disabled:opacity-40" onClick={() => window.print()} disabled={vide} title="Imprimer le classement" aria-label="Imprimer le classement">
             <Printer size={16} />
           </button>
           <span className="mx-1 h-6 w-px bg-filet" aria-hidden />

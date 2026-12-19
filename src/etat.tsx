@@ -4,7 +4,6 @@
  * et les réglages sont gardés dans localStorage.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { jeuDemo } from './lib/demo';
 import { capturerFlip } from './lib/flip';
 import { ErreurClasseur, lireClasseur } from './lib/parseWorkbook';
 import { calculerClassement } from './lib/scoring';
@@ -13,6 +12,9 @@ import { son } from './lib/son';
 import { ecrire, effacer, lire } from './lib/stockage';
 import type { Classement, JeuDeDonnees, ResultatCandidate } from './lib/types';
 import type { OrdreRevelation } from './projection/sequence';
+
+/** État de départ : aucun classeur chargé, aucune donnée affichée. */
+const jeuVide = (): JeuDeDonnees => ({ source: 'vide', libelle: '', luLe: Date.now(), candidates: [], anomaliesLecture: [] });
 
 export interface ErreurAffichee {
   message: string;
@@ -40,7 +42,6 @@ interface Contexte {
   erreur: ErreurAffichee | null;
   fermerErreur: () => void;
   chargerFichier: (f: File, poignee?: Poignee | null) => Promise<void>;
-  revenirDemo: () => void;
   tri: CleTri;
   inverse: boolean;
   changerTri: (c: CleTri) => void;
@@ -76,11 +77,11 @@ const reduitParDefaut = () => typeof matchMedia !== 'undefined' && matchMedia('(
 const cleOrdre = (source: string) => `mpb3:ordre-perso:${source}`;
 
 export function FournisseurApp({ children }: { children: ReactNode }) {
-  const [jeu, setJeu] = useState<JeuDeDonnees>(jeuDemo);
+  const [jeu, setJeu] = useState<JeuDeDonnees>(jeuVide);
   const [erreur, setErreur] = useState<ErreurAffichee | null>(null);
   const [tri, setTri] = useState<CleTri>(() => lire<CleTri>('mpb3:tri', 'rang'));
   const [inverse, setInverse] = useState(false);
-  const [ordrePerso, setOrdrePerso] = useState<number[]>(() => lire(cleOrdre('demo'), []));
+  const [ordrePerso, setOrdrePerso] = useState<number[]>(() => lire(cleOrdre('vide'), []));
   const [reglages, setReglages] = useState<Reglages>(() => ({ sobre: reduitParDefaut(), muet: true, volume: 0.8, ...lire('mpb3:reglages', {}), }));
   const [selection, setSelection] = useState<number | null>(null);
   const [projection, setProjection] = useState<EtatProjectionLocale | null>(null);
@@ -194,10 +195,6 @@ export function FournisseurApp({ children }: { children: ReactNode }) {
     erreur,
     fermerErreur: () => setErreur(null),
     chargerFichier,
-    revenirDemo: () => {
-      installerJeu(jeuDemo(), false);
-      setSuivi({ actif: false, nom: null, erreur: null, poignee: null });
-    },
     tri,
     inverse,
     changerTri: (c) => {

@@ -28,11 +28,11 @@ async function extraire(dt: DataTransfer): Promise<{ fichier: File | null; poign
 }
 
 export const ZoneDepot = forwardRef<ZoneDepotRef>(function ZoneDepot(_, ref) {
-  const { chargerFichier, jeu, revenirDemo } = useApp();
+  const { chargerFichier, jeu } = useApp();
   const input = useRef<HTMLInputElement>(null);
   const [survol, setSurvol] = useState(false);
   const compteur = useRef(0);
-  const demo = jeu.source === 'demo';
+  const vide = jeu.source !== 'fichier';
 
   useImperativeHandle(ref, () => ({ ouvrir: () => input.current?.click() }));
 
@@ -84,33 +84,40 @@ export const ZoneDepot = forwardRef<ZoneDepotRef>(function ZoneDepot(_, ref) {
           e.target.value = '';
         }}
       />
-      <div className="pas-impression flex items-center gap-3">
+      {vide ? (
         <button
           type="button"
           onClick={() => input.current?.click()}
-          className={`group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-dashed px-5 text-left transition-colors ${
-            demo ? 'border-or/70 bg-papier py-4 hover:bg-or-doux/40' : 'border-filet bg-transparent py-2.5 hover:border-or hover:bg-papier'
-          }`}
+          className="pas-impression group mx-auto flex w-full max-w-3xl flex-col items-center gap-5 rounded-3xl border-2 border-dashed border-or/70 bg-papier px-8 py-20 text-center transition-colors hover:border-bordeaux hover:bg-or-doux/40"
         >
-          <span className={`flex shrink-0 items-center justify-center rounded-full bg-bordeaux text-or-doux ${demo ? 'h-11 w-11' : 'h-8 w-8'}`}>
-            <FileUp size={demo ? 20 : 15} />
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-bordeaux text-or-doux transition-transform group-hover:scale-105">
+            <FileUp size={34} />
+          </span>
+          <span className="font-serif text-[1.9rem] font-bold leading-tight text-bordeaux">Glissez-déposez le classeur de notation</span>
+          <span className="text-[0.95rem] text-encre">
+            Fichier Excel (.xlsx) · ou <span className="font-semibold text-bordeaux underline underline-offset-4">cliquez pour le choisir</span>
+          </span>
+          <span className="flex items-center gap-1.5 text-[0.78rem] text-encre-douce">
+            <Lock size={12} className="shrink-0" /> Lecture seule : le fichier est lu dans ce navigateur, jamais modifié ni envoyé.
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          className="pas-impression group flex w-full min-w-0 items-center gap-4 rounded-2xl border border-dashed border-filet bg-transparent px-5 py-2.5 text-left transition-colors hover:border-or hover:bg-papier"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bordeaux text-or-doux">
+            <FileUp size={15} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className={`block font-semibold ${demo ? 'text-[0.95rem]' : 'text-[0.82rem]'}`}>
-              {demo ? 'Déposez ici le classeur de notation (.xlsx), ou cliquez pour le choisir' : 'Déposer une version à jour du classeur'}
-            </span>
+            <span className="block text-[0.82rem] font-semibold">Déposer une version à jour du classeur</span>
             <span className="mt-0.5 flex items-center gap-1.5 text-[0.75rem] text-encre-douce">
               <Lock size={11} className="shrink-0" /> Lecture seule : le fichier est lu dans ce navigateur, jamais modifié ni envoyé.
-              {demo && ' Les données affichées ci-dessous sont fictives.'}
             </span>
           </span>
         </button>
-        {!demo && (
-          <button type="button" className="shrink-0 text-[0.75rem] text-encre-douce underline decoration-filet underline-offset-4 hover:text-bordeaux" onClick={revenirDemo}>
-            Revenir à la démo
-          </button>
-        )}
-      </div>
+      )}
 
       <AnimatePresence>
         {survol && (

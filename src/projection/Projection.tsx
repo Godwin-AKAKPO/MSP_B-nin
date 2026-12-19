@@ -146,6 +146,31 @@ export default function Projection() {
     [suivant, precedent, recommencer, quitter, lancerGenerique, debutSuspense, finSuspense],
   );
 
+  // Plein écran imposé, façon site d'examen : demandé à l'ouverture, et redemandé à chaque touche
+  // ou clic tant que la projection n'est pas en plein écran. Un navigateur interdit d'y entrer sans
+  // geste de l'utilisateur : d'où l'avertissement affiché tant que ce n'est pas le cas.
+  // Échap fait sortir du plein écran (le navigateur le garantit), un second Échap quitte la projection.
+  const [pleinEcran, setPleinEcran] = useState(() => !!document.fullscreenElement);
+  useEffect(() => {
+    const entrer = () => {
+      if (document.fullscreenElement || !document.fullscreenEnabled) return;
+      document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => undefined);
+    };
+    const surChangement = () => setPleinEcran(!!document.fullscreenElement);
+    const surTouche = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') entrer();
+    };
+    entrer();
+    document.addEventListener('fullscreenchange', surChangement);
+    window.addEventListener('keydown', surTouche, true);
+    window.addEventListener('pointerdown', entrer, true);
+    return () => {
+      document.removeEventListener('fullscreenchange', surChangement);
+      window.removeEventListener('keydown', surTouche, true);
+      window.removeEventListener('pointerdown', entrer, true);
+    };
+  }, []);
+
   // Clavier (télécommande de présentation : PageDown / PageUp).
   useEffect(() => {
     const bas = (e: KeyboardEvent) => {
@@ -161,8 +186,7 @@ export default function Projection() {
       else if (k === 'Enter') executer('generique');
       else if (k === 'r' || k === 'R') executer('recommencer');
       else if (k === 'f' || k === 'F') {
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
-        else document.documentElement.requestFullscreen?.().catch(() => undefined);
+        // Le plein écran est imposé : F sert seulement à y revenir (déjà géré par l'écouteur ci-dessus).
       } else if (k === 'Escape') executer('quitter');
       else return;
       e.preventDefault();
@@ -288,6 +312,15 @@ export default function Projection() {
       )}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.72) 100%)' }} />
 
+      {!pleinEcran && document.fullscreenEnabled && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/80">
+          <div className="rounded-2xl border border-or/60 px-12 py-9 text-center">
+            <div className="font-serif text-[34px] font-bold text-or-doux">Plein écran requis</div>
+            <div className="mt-3 text-[16px] text-or-doux/75">Cliquez ou appuyez sur une touche pour revenir en plein écran.</div>
+            <div className="mt-1 text-[13px] text-or-doux/50">Échap pour quitter la projection.</div>
+          </div>
+        </div>
+      )}
       {repetition && (
         <div className="absolute right-4 top-4 rounded-full border border-or/50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-or-doux/80">
           Répétition · données fictives
